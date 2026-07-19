@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dark Stories</title>
+    <script type="module" src="./src/main.js" defer></script>
+  </head>
+  <body>
+
+    <div id="loading-screen" class="loading-screen">
+        <div class="spinner"></div>
+        <p id="loading-text">Történetek betöltése...</p>
+    </div>
+
+    <header>
+        <h1>Dark Stories</h1>
+
+        <div class="view-switcher">
+            <button id="tab-play" class="view-tab active"><span>Játék</span></button>
+            <button id="tab-library" class="view-tab"><span>Katalógus</span></button>
+        </div>
+
+        <div class="top-actions">
+            <div class="lang-switch">
+                <button id="lang-hu" class="lang-btn active">HU</button>
+                <button id="lang-en" class="lang-btn">EN</button>
+            </div>
+
+            <button id="btn-drawer" class="icon-btn" title="Megoldott lapok">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M10.854 7.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 9.793l2.646-2.647a.5.5 0 0 1 .708 0z"/>
+                    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+                    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+                </svg>
+            </button>
+
+            <button id="rules-toggle-btn" class="icon-btn" aria-label="Játékszabályok">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                    <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM8 5.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="view-play" class="view-section active">
+        <div class="controls">
+            <button id="next-btn" class="btn-primary">
+                <span class="btn-content">
+                    <span id="label-next-btn">Következő Lap</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/>
+                    </svg>
+                </span>
+            </button>
+        </div>
+
+        <div id="card-container" class="card-container">
+            <div id="story-card" class="card">
+
+                <div class="card-side card-front">
+                    <div class="meta-row">
+                        <div class="meta-group-left">
+                            <span id="front-category" class="category-tag">Kategória</span>
+                            <span id="front-id" class="story-id">#00</span>
+                        </div>
+                        
+                        <div class="difficulty-container">
+                            <span id="front-difficulty-text" class="difficulty-text">Közepes</span>
+                            <div id="front-difficulty" class="difficulty-skulls"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h2 id="front-title" class="riddle-title">A történet címe</h2>
+                        <div id="front-riddle" class="riddle-text">A feladvány szövege...</div>
+                    </div>
+
+                    <div class="tap-prompt">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2v1z"/>
+                            <path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658a.25.25 0 0 1-.41-.192z"/>
+                        </svg>
+                        <span id="label-tap-solve">Koppints a megoldáshoz</span>
+                    </div>
+                </div>
+
+                <div class="card-side card-back">
+                    <div>
+                        <div id="label-solution-title" class="solution-title">Megoldás</div>
+                        <p id="back-solution" class="solution-text">A teljes megoldás leírása...</p>
+                    </div>
+
+                    <div id="hints-container" class="hints-section">
+                        <div class="hints-header">
+                            <span id="label-hints-title" class="hints-title">Segítség a mesélőnek:</span>
+                            <button id="hint-trigger-btn" class="hint-action-btn">
+                                <span class="btn-content">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                        <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+                                        <path d="M5.255 5.786a.237.237 0 0 0 .241.247h.825c.138 0 .248-.113.266-.25.09-.656.54-1.134 1.342-1.134.686 0 1.314.343 1.314 1.168 0 .635-.374.927-.965 1.371-.673.489-1.206 1.06-1.168 1.987l.003.217a.25.25 0 0 0 .25.246h.811a.25.25 0 0 0 .25-.25v-.105c0-.718.273-.927 1.01-1.486.609-.463 1.244-.977 1.244-2.056 0-1.511-1.276-2.241-2.673-2.241-1.267 0-2.655.59-2.75 2.286m1.557 5.763c0 .533.425.927 1.01.927.609 0 1.028-.394 1.028-.927 0-.552-.42-.94-1.029-.94-.584 0-1.009.388-1.009.94"/>
+                                    </svg>
+                                    <span id="label-hint-btn">Tipp</span> (<span id="hint-counter">3</span>)
+                                </span>
+                            </button>
+                        </div>
+                        <ul id="hints-list" class="hints-list"></ul>
+                    </div>
+
+                    <div class="solve-btn-container">
+                        <button id="btn-solve" class="btn-success">
+                            <span class="btn-content">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                    <path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022z"/>
+                                </svg>
+                                <span id="label-solved-btn">Megoldottuk!</span>
+                            </span>
+                        </button>
+                    </div>
+
+                    <div class="tap-prompt">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2v1z"/>
+                            <path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658a.25.25 0 0 1-.41-.192z"/>
+                        </svg>
+                        <span id="label-tap-back">Vissza a feladványhoz</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="view-library" class="view-section">
+        <div class="filter-bar">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Keresés..." />
+            </div>
+
+            <div class="select-group">
+                <select id="filter-category">
+                    <option value="">Összes kategória</option>
+                </select>
+
+                <select id="filter-difficulty">
+                    <option value="">Összes nehézség</option>
+                    <option value="easy">Könnyű</option>
+                    <option value="medium">Közepes</option>
+                    <option value="hard">Nehéz</option>
+                </select>
+
+                <select id="filter-sort">
+                    <option value="id-asc">Azonosító (Növekvő)</option>
+                    <option value="id-desc">Azonosító (Csökkenő)</option>
+                    <option value="title-asc">Cím szerint (A-Z)</option>
+                    <option value="title-desc">Cím szerint (Z-A)</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="library-grid" class="library-grid"></div>
+    </main>
+
+    <div id="drawer-overlay" class="drawer-overlay"></div>
+    <div id="drawer" class="drawer">
+        <div class="drawer-header">
+            <h2 id="label-drawer-title">Megoldott lapok (0)</h2>
+            <button id="drawer-close" class="drawer-close">&times;</button>
+        </div>
+        <div class="drawer-content">
+            <ul id="solved-list" class="solved-list"></ul>
+        </div>
+        <div class="drawer-footer">
+            <button class="btn-danger" id="label-reset-btn"><span>Játék visszaállítása</span></button>
+        </div>
+    </div>
+
+    <div id="rules-overlay" class="rules-overlay">
+        <div class="rules-card">
+            <div class="rules-header">
+                <h2 id="label-rules-title">Játékszabály</h2>
+                <button id="rules-close" class="rules-close">&times;</button>
+            </div>
+
+            <div class="rules-body">
+                <ol id="rules-list"></ol>
+            </div>
+        </div>
+    </div>
+
+    <div id="rules-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Játékszabályok</h2>
+                <button id="rules-close-btn" class="close-btn" aria-label="Bezárás">&times;</button>
+            </div>
+            <div class="modal-body">
+                <ol class="rules-list">
+                    <li><strong>Válasszatok egy Narrátort:</strong> Ő az egyetlen, aki ismeri a teljes történetet. Ő olvassa fel a kártya előlapján található rejtélyt.</li>
+                    <li><strong>Ismerd meg a titkot:</strong> A Narrátor titokban elolvassa a kártya hátlapját is (a megoldást). Ezt a többiek nem láthatják!</li>
+                    <li><strong>Kérdezzetek okosan:</strong> A többi játékos elkezd nyomozni. Olyan kérdéseket kell feltenniük, amelyek segítik a darabkák összerakását.</li>
+                    <li><strong>A válaszadás korlátai:</strong> A Narrátor kizárólag háromféleképpen válaszolhat a feltett kérdésekre: <em>„Igen”</em>, <em>„Nem”</em> vagy <em>„Lényegtelen”</em>.</li>
+                    <li><strong>A győzelem:</strong> A játék addig tart, amíg a nyomozók közösen ki nem találják a hátborzongató eset pontos és teljes történetét.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+  </body>
+</html>
